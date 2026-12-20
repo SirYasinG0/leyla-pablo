@@ -7,48 +7,99 @@
   <meta name="description" content="Leyla y Pablo se casan el 9 de enero de 2027 en Imbabura, Ecuador.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,800;1,400&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261220b">
+  <script>
+    // Marca que hay JavaScript (para las apariciones suaves) y si se debe mostrar el sobre en esta visita
+    document.documentElement.classList.add("js");
+    try { if (!sessionStorage.getItem("envelopeOpened")) document.documentElement.classList.add("has-envelope"); } catch (e) {}
+  </script>
 </head>
 <body>
 
+  <!-- ===== SOBRE DE INVITACIÓN =====
+       Aparece al entrar (una vez por visita). Al tocarlo se abre, empieza la música y se ve la web. -->
+  <div class="envelope-screen" id="envelope-screen">
+    <p class="envelope-kicker" data-i18n="env.kicker">Tienes una invitación</p>
+    <button type="button" class="envelope" id="envelope-open" aria-describedby="envelope-hint">
+      <span class="env-back" aria-hidden="true"></span>
+      <span class="env-letter" aria-hidden="true">
+        <span class="env-letter-kicker" data-i18n="hero.kicker">Nos casamos</span>
+        <span class="env-letter-names">Leyla <i>&amp;</i> Pablo</span>
+        <svg class="env-letter-peak" viewBox="0 0 120 14" aria-hidden="true" focusable="false"><path d="M0 11 H44 M76 11 H120 M46 11 L55 4 L58 6.5 L62 2 L74 11" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>
+        <span class="env-letter-date" data-i18n="env.date">09 · ENE · 2027</span>
+      </span>
+      <svg class="env-pocket" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="envPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3ECDF"/><stop offset="1" stop-color="#E2D8C4"/></linearGradient>
+          <linearGradient id="envSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9E0CE"/><stop offset=".5" stop-color="#F1EADC"/><stop offset="1" stop-color="#E6DCC9"/></linearGradient>
+          <filter id="envLift" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="0" dy="-2" stdDeviation="2.5" flood-color="#3B3326" flood-opacity=".22"/></filter>
+        </defs>
+        <path d="M0 10 Q0 0 8 6 L138 98 Q150 106 162 98 L292 6 Q300 0 300 10 V190 Q300 200 290 200 H10 Q0 200 0 190 Z" fill="url(#envSide)" filter="url(#envLift)"/>
+        <path d="M0 196 L132 112 Q150 101 168 112 L300 196 V190 Q300 200 290 200 H10 Q0 200 0 190 Z" fill="url(#envPaper)" filter="url(#envLift)"/>
+      </svg>
+      <span class="env-flap" aria-hidden="true">
+        <svg class="flap-face flap-front" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="envFlap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4DAC6"/><stop offset="1" stop-color="#EFE7D7"/></linearGradient>
+          <filter id="envFlapShade" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#3B3326" flood-opacity=".28"/></filter></defs>
+          <path d="M0 8 Q0 0 10 0 H290 Q300 0 300 8 V10 L164 112 Q150 122 136 112 L0 10 Z" fill="url(#envFlap)" filter="url(#envFlapShade)"/>
+        </svg>
+        <svg class="flap-face flap-back" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 112 Q0 120 10 120 H290 Q300 120 300 112 V110 L164 8 Q150 -2 136 8 L0 110 Z" fill="#5E6E52"/>
+          <path d="M0 112 Q0 120 10 120 H290 Q300 120 300 112 V110 L164 8 Q150 -2 136 8 L0 110 Z" fill="url(#envLiner)"/>
+        </svg>
+      </span>
+      <span class="env-seal">
+        <svg class="seal-wax" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <defs><radialGradient id="envWax" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#B0525C"/><stop offset=".55" stop-color="#8C3340"/><stop offset="1" stop-color="#6A2230"/></radialGradient>
+          <pattern id="envLiner" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M8 1 L15 8 L8 15 L1 8 Z" fill="none" stroke="#D4A99E" stroke-width=".9" opacity=".55"/><circle cx="8" cy="8" r="1.3" fill="#EBE7DE" opacity=".5"/></pattern></defs>
+          <path d="M50 3 C62 2 70 9 80 12 C90 16 96 27 96 38 C98 49 94 57 96 66 C97 78 88 88 77 92 C66 97 58 95 48 97 C36 99 26 94 18 87 C9 80 4 70 4 59 C2 48 6 41 5 31 C6 19 16 10 27 7 C35 4 42 4 50 3 Z" fill="url(#envWax)"/>
+          <circle cx="50" cy="50" r="33" fill="none" stroke="#5E1C28" stroke-opacity=".45" stroke-width="2"/>
+          <circle cx="50" cy="50" r="30" fill="none" stroke="#E7B3AE" stroke-opacity=".35" stroke-width="1"/>
+        </svg>
+        <span class="seal-mark" aria-hidden="true">L<i>&amp;</i>P</span><span class="sr-only" data-i18n="env.open">Abrir la invitación</span>
+      </span>
+    </button>
+    <p class="envelope-hint" id="envelope-hint" data-i18n="env.hint">Toca el sello para abrirla</p>
+  </div>
+
   <nav class="nav" aria-label="Menú / Menu">
+    <a class="nav-brand" href="#inicio" aria-label="Leyla &amp; Pablo">L<i>&amp;</i>P</a>
     <ul>
-      <li><a href="#inicio" data-i18n="nav.home">Home</a></li>
+      <li class="nav-pill" aria-hidden="true"></li>
+      <li><a href="#inicio" data-i18n="nav.home">Inicio</a></li>
       <li><a href="#detalles" data-i18n="nav.wedding">Boda</a></li>
+      <li><a href="#rsvp" data-i18n="nav.rsvp">Confirmar</a></li>
       <li><a href="#hoteles" data-i18n="nav.hotels">Hoteles</a></li>
-      <li><a href="#turismo" data-i18n="nav.tour">Lugares Turísticos</a></li>
-      <li><a href="#faq" data-i18n="nav.faq">FAQ'S</a></li>
+      <li><a href="#turismo" data-i18n="nav.tour">Turismo</a></li>
+      <li><a href="#faq" data-i18n="nav.faq">Preguntas</a></li>
       <li><a href="#restaurantes" data-i18n="nav.food">Restaurantes</a></li>
       <li><a href="#regalos" data-i18n="nav.gifts">Regalos</a></li>
     </ul>
     <div class="lang" role="group" aria-label="Idioma / Language">
-      <button type="button" data-lang="es" aria-pressed="true">ES</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="es" aria-pressed="true" aria-label="Español"><svg class="flag" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect width="20" height="10" fill="#FFD100"/><rect y="10" width="20" height="5" fill="#0072CE"/><rect y="15" width="20" height="5" fill="#EF3340"/><ellipse cx="10" cy="10.5" rx="2.4" ry="3" fill="#7BA05B" stroke="#8B5A2B" stroke-width=".8"/></svg><span>ES</span></button>
+      <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><svg class="flag" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect width="20" height="20" fill="#fff"/><g fill="#B22234"><rect width="20" height="1.54"/><rect y="3.08" width="20" height="1.54"/><rect y="6.16" width="20" height="1.54"/><rect y="9.24" width="20" height="1.54"/><rect y="12.32" width="20" height="1.54"/><rect y="15.4" width="20" height="1.54"/><rect y="18.48" width="20" height="1.54"/></g><rect width="9" height="10.78" fill="#3C3B6E"/><g fill="#fff"><circle cx="2.2" cy="2.4" r=".6"/><circle cx="4.5" cy="2.4" r=".6"/><circle cx="6.8" cy="2.4" r=".6"/><circle cx="3.3" cy="5.2" r=".6"/><circle cx="5.6" cy="5.2" r=".6"/><circle cx="2.2" cy="8" r=".6"/><circle cx="4.5" cy="8" r=".6"/><circle cx="6.8" cy="8" r=".6"/></g></svg><span>EN</span></button>
     </div>
+    <span class="nav-progress" aria-hidden="true"></span>
   </nav>
 
   <header class="hero" id="inicio">
-    <div class="wash wash-a" aria-hidden="true"></div>
-    <div class="wash wash-b" aria-hidden="true"></div>
-    <div class="wash wash-c" aria-hidden="true"></div>
+    <figure class="hero-media">
+      <img src="img/pareja.jpg" alt="Leyla y Pablo" class="hero-photo" width="832" height="764" fetchpriority="high">
+    </figure>
 
     <div class="hero-inner">
-      <img src="img/pareja.jpg" alt="Leyla y Pablo" class="hero-photo">
+      <p class="hero-kicker" data-i18n="hero.kicker">Nos casamos</p>
+      <h1 class="names">Leyla <span class="amp">&amp;</span> Pablo</h1>
+
+      <div class="date-frame" role="img" aria-label="9 de enero de 2027">
+        <span data-i18n="date.first">09</span><i></i><span data-i18n="date.second">ENE</span><i></i><span>2027</span>
+      </div>
+
+      <p class="hero-place" data-i18n="hero.place">Cotacachi y Atuntaqui, Imbabura, Ecuador</p>
       <p class="hero-intro" data-i18n="hero.intro">Con gran alegría, los invitamos a celebrar este día tan especial con nosotros, rodeados de las personas que más amamos.</p>
-
-      <div class="names-block">
-        <p class="hero-kicker" data-i18n="hero.kicker">Nos casamos</p>
-        <h1 class="names">Leyla <span class="amp">&amp;</span> Pablo</h1>
-      </div>
-
-      <div class="date-frame" aria-label="09 . 01 . 2027">
-        <span data-i18n="date.first">09</span><i></i><span data-i18n="date.second">01</span><i></i><span>2027</span>
-      </div>
-
-      <p class="hero-place" data-i18n="hero.place">Atuntaqui, Imbabura, Ecuador</p>
 
       <div class="countdown" id="countdown" aria-live="off">
         <div><b id="cd-days">--</b><small data-i18n="cd.days">Días</small></div>
@@ -57,60 +108,114 @@
         <div><b id="cd-secs">--</b><small data-i18n="cd.secs">Segundos</small></div>
       </div>
       <p class="cd-done" id="cd-done" hidden data-i18n="cd.done">¡Hoy es el día!</p>
+
+      <div class="hero-actions">
+        <a class="btn hero-rsvp" id="hero-rsvp" href="#rsvp" data-i18n="event.rsvp">Confirmar asistencia</a>
+        <a class="btn ghost hero-gifts" href="#regalos" data-i18n="hero.gifts">Mesa de regalos</a>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="section" id="historia">
-      <h2 data-i18n="story.title">Nuestra historia</h2>
+      <svg class="mountains" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="m-far" d="M0 138 C90 132 170 118 250 104 C300 95 340 92 380 82 C420 72 455 66 490 70 C540 76 580 96 640 110 C700 122 760 128 820 124"/>
+        <path class="m-near" d="M300 148 C390 140 470 118 545 88 C585 72 612 46 640 32 C652 26 662 24 672 28 C684 22 698 24 712 34 C742 54 772 82 820 104 C880 130 960 140 1060 136 C1110 134 1160 136 1200 140"/>
+        <path class="m-lake" d="M420 147 H560 M600 147 H680 M720 147 H860"/>
+      </svg>
+      <h2 class="title-g"><span class="tg-script" data-i18n="story.tA"></span><span class="tg-caps" data-i18n="story.tB"></span></h2>
       <div class="rule" aria-hidden="true"></div>
-      <div class="story">
-      <p data-i18n="story.p1">Todo comenzó en Otavalo, Ecuador, en agosto de 2012, durante las fiestas de la ciudad. Fue entonces cuando Pablo vio a Leyla por primera vez. Para él, fue amor a primera vista. Tan seguro estaba de lo que había sentido que, sin siquiera conocerla, le dijo a su amiga: «Me voy a casar con ella».</p>
-      <p data-i18n="story.p2">Leyla, sin embargo, no lo vio aquel día y mucho menos imaginaba que alguien acababa de pronunciar esas palabras sobre ella.</p>
-      <p data-i18n="story.p3">Unas semanas después, también en Otavalo, Leyla vio a Pablo por primera vez. Ese día finalmente se conocieron y tuvieron su primera conversación. Una semana después comenzaron su noviazgo, sin imaginar que aquel encuentro sería el inicio de una historia de amor que los acompañaría durante tantos años.</p>
-      <p data-i18n="story.p4">Crecieron juntos, compartieron sus años universitarios y construyeron una historia llena de recuerdos. Sin embargo, en 2019 llegó uno de sus mayores desafíos: despedirse para perseguir sus metas académicas y profesionales. Pablo continuaría su formación en aviación, mientras que Leyla emprendería sus estudios de posgrado en Estados Unidos.</p>
-      <p data-i18n="story.p5">A pesar de la distancia, decidieron seguir eligiéndose. Entre llamadas, visitas y esperados reencuentros en Ecuador, encontraron la manera de mantenerse unidos, siempre con la ilusión de que algún día las despedidas llegarían a su fin.</p>
-      <p data-i18n="story.p6">En 2021, Pablo pasó seis meses junto a Leyla en Massachusetts, mientras ella finalizaba su maestría. Fue un tiempo muy especial para ambos y, aunque tuvieron que despedirse una vez más, lo hicieron con la esperanza de que pronto podrían compartir su vida en un mismo lugar.</p>
-      <p data-i18n="story.p7">Ese mismo año, durante una visita de Leyla a Ecuador, Pablo le pidió matrimonio, dando un nuevo paso en la historia que habían comenzado a escribir juntos tantos años atrás.</p>
-      <p data-i18n="story.p8">El 28 de julio de 2023 contrajeron matrimonio civil en Yorktown, Nueva York, y desde entonces han tenido la alegría de construir un hogar juntos.</p>
-      <p data-i18n="story.p9">Sin embargo, había un sueño que todavía guardaban en sus corazones: celebrar su unión ante Dios, rodeados de sus familiares y seres queridos en Ecuador, el lugar donde comenzó toda su historia.</p>
-      <p data-i18n="story.p10">Hoy, después de tantos años, tantos kilómetros recorridos y tantos sueños compartidos, ese momento está por llegar.</p>
-      <p data-i18n="story.p11">Nos llena de felicidad poder celebrar nuestro amor junto a ustedes. Gracias por ser parte de nuestra historia y por acompañarnos en este capítulo tan especial de nuestras vidas.</p>
-      </div>
-
-      <p class="story-sign" data-i18n="story.sign">Nosotros</p>
-
-      <!-- ===== CARRETE DE FOTOS (se desliza solo, en bucle infinito) =====
-           Cambia las fotos reemplazando img/historia-1.jpg ... img/historia-7.jpg.
-           Si agregas o quitas fotos, hazlo en los DOS grupos (el segundo es una copia para que el bucle no tenga saltos). -->
-      <div class="reel">
-        <div class="reel-track">
-          <div class="reel-group">
-          <div class="reel-item"><img src="img/historia-1.jpg" alt="" decoding="async" onerror="this.remove()"></div>
-          <div class="reel-item"><img src="img/historia-2.jpg" alt="" decoding="async" onerror="this.remove()"></div>
-          <div class="reel-item"><img src="img/historia-3.jpg" alt="" decoding="async" onerror="this.remove()"></div>
-          <div class="reel-item"><img src="img/historia-4.jpg" alt="" decoding="async" onerror="this.remove()"></div>
-          <div class="reel-item"><img src="img/historia-5.jpg" alt="" decoding="async" onerror="this.remove()"></div>
-          <div class="reel-item"><img src="img/historia-6.jpg" alt="" decoding="async" onerror="this.remove()"></div>
-          <div class="reel-item"><img src="img/historia-7.jpg" alt="" decoding="async" onerror="this.remove()"></div>
-          </div>
-          <div class="reel-group" aria-hidden="true">
-          <div class="reel-item"><img src="img/historia-1.jpg" alt="" decoding="async" onerror="this.remove()"></div>
-          <div class="reel-item"><img src="img/historia-2.jpg" alt="" decoding="async" onerror="this.remove()"></div>
-          <div class="reel-item"><img src="img/historia-3.jpg" alt="" decoding="async" onerror="this.remove()"></div>
-          <div class="reel-item"><img src="img/historia-4.jpg" alt="" decoding="async" onerror="this.remove()"></div>
-          <div class="reel-item"><img src="img/historia-5.jpg" alt="" decoding="async" onerror="this.remove()"></div>
-          <div class="reel-item"><img src="img/historia-6.jpg" alt="" decoding="async" onerror="this.remove()"></div>
-          <div class="reel-item"><img src="img/historia-7.jpg" alt="" decoding="async" onerror="this.remove()"></div>
-          </div>
+      <!-- ===== HISTORIA COMO LÍNEA DE TIEMPO =====
+           El texto es el mismo de siempre, agrupado por año. La línea se va llenando al bajar. -->
+      <div class="timeline" id="timeline">
+      <div class="tl-progress" aria-hidden="true"><span></span></div>
+      <ol class="tl-list">
+      <li class="tl-item">
+        <div class="tl-text">
+          <p class="tl-year">2012</p>
+          <h3 class="tl-title" data-i18n="tl.t1">Otavalo</h3>
+          <p data-i18n="story.p1">Todo comenzó en Otavalo, Ecuador, en agosto de 2012, durante las fiestas de la ciudad. Fue entonces cuando Pablo vio a Leyla por primera vez. Para él, fue amor a primera vista. Tan seguro estaba de lo que había sentido que, sin siquiera conocerla, le dijo a su amiga: «Me voy a casar con ella».</p>
+          <p data-i18n="story.p2">Leyla, sin embargo, no lo vio aquel día y mucho menos imaginaba que alguien acababa de pronunciar esas palabras sobre ella.</p>
+          <p data-i18n="story.p3">Unas semanas después, también en Otavalo, Leyla vio a Pablo por primera vez. Ese día finalmente se conocieron y tuvieron su primera conversación. Una semana después comenzaron su noviazgo, sin imaginar que aquel encuentro sería el inicio de una historia de amor que los acompañaría durante tantos años.</p>
         </div>
+        <div class="tl-photos two">
+          <figure class="polaroid"><img src="img/historia-7.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="polaroid"><img src="img/historia-1.jpg" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+      </li>
+
+      <li class="tl-item">
+        <div class="tl-text">
+          <p class="tl-year">2019</p>
+          <h3 class="tl-title" data-i18n="tl.t2">La distancia</h3>
+          <p data-i18n="story.p4">Crecieron juntos, compartieron sus años universitarios y construyeron una historia llena de recuerdos. Sin embargo, en 2019 llegó uno de sus mayores desafíos: despedirse para perseguir sus metas académicas y profesionales. Pablo continuaría su formación en aviación, mientras que Leyla emprendería sus estudios de posgrado en Estados Unidos.</p>
+          <p data-i18n="story.p5">A pesar de la distancia, decidieron seguir eligiéndose. Entre llamadas, visitas y esperados reencuentros en Ecuador, encontraron la manera de mantenerse unidos, siempre con la ilusión de que algún día las despedidas llegarían a su fin.</p>
+        </div>
+        <div class="tl-photos">
+          <figure class="polaroid"><img src="img/historia-2.jpg" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+      </li>
+
+      <li class="tl-item">
+        <div class="tl-text">
+          <p class="tl-year">2021</p>
+          <h3 class="tl-title" data-i18n="tl.t3">Massachusetts y el compromiso</h3>
+          <p data-i18n="story.p6">En 2021, Pablo pasó seis meses junto a Leyla en Massachusetts, mientras ella finalizaba su maestría. Fue un tiempo muy especial para ambos y, aunque tuvieron que despedirse una vez más, lo hicieron con la esperanza de que pronto podrían compartir su vida en un mismo lugar.</p>
+          <p data-i18n="story.p7">Ese mismo año, durante una visita de Leyla a Ecuador, Pablo le pidió matrimonio, dando un nuevo paso en la historia que habían comenzado a escribir juntos tantos años atrás.</p>
+        </div>
+        <div class="tl-photos two">
+          <figure class="polaroid"><img src="img/historia-3.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="polaroid"><img src="img/historia-4.jpg" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+      </li>
+
+      <li class="tl-item">
+        <div class="tl-text">
+          <p class="tl-year">2023</p>
+          <h3 class="tl-title" data-i18n="tl.t4">Yorktown, Nueva York</h3>
+          <p data-i18n="story.p8">El 28 de julio de 2023 contrajeron matrimonio civil en Yorktown, Nueva York, y desde entonces han tenido la alegría de construir un hogar juntos.</p>
+        </div>
+        <div class="tl-photos">
+          <figure class="polaroid"><img src="img/historia-5.jpg" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+      </li>
+
+      <li class="tl-item">
+        <div class="tl-text">
+          <p class="tl-year">2027</p>
+          <h3 class="tl-title" data-i18n="tl.t5">Ecuador</h3>
+          <p data-i18n="story.p9">Sin embargo, había un sueño que todavía guardaban en sus corazones: celebrar su unión ante Dios, rodeados de sus familiares y seres queridos en Ecuador, el lugar donde comenzó toda su historia.</p>
+          <p data-i18n="story.p10">Hoy, después de tantos años, tantos kilómetros recorridos y tantos sueños compartidos, ese momento está por llegar.</p>
+          <p data-i18n="story.p11">Nos llena de felicidad poder celebrar nuestro amor junto a ustedes. Gracias por ser parte de nuestra historia y por acompañarnos en este capítulo tan especial de nuestras vidas.</p>
+          <p class="story-sign" data-i18n="story.sign">Nosotros</p>
+        </div>
+        <div class="tl-photos">
+          <figure class="polaroid"><img src="img/historia-6.jpg" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+      </li>
+
+      </ol>
       </div>
 
     </section>
 
-    <section class="section alt" id="detalles">
-      <h2 data-i18n="event.title">Cuándo y dónde</h2>
+    <section class="section dark" id="detalles">
+      <h2 class="title-g"><span class="tg-script" data-i18n="event.tA"></span><span class="tg-caps" data-i18n="event.tB"></span></h2>
       <div class="rule" aria-hidden="true"></div>
+      <figure class="day-map">
+        <svg class="sdraw day-map-art" viewBox="0 0 760 210" aria-hidden="true" focusable="false">
+          <path pathLength="1" class="ground" d="M10 190 H750"/>
+          <g transform="translate(-20 27) scale(.6)"><path pathLength="1" d="M122 272 V82 H190 V272"/><path pathLength="1" d="M116 82 L156 62 L196 82"/><path pathLength="1" d="M156 62 V26 M145 37 H167"/><path pathLength="1" d="M132 92 H180 V128 H132 Z M148 92 V128 M164 92 V128 M132 110 H180"/><path pathLength="1" d="M136 150 H176 V184 H136 Z M156 150 V184 M136 167 H176"/><path pathLength="1" d="M190 128 L262 100 L334 150"/><path pathLength="1" d="M196 136 L262 110 L326 156"/><path pathLength="1" d="M334 150 V272 M334 206 H372 V272"/><path pathLength="1" d="M262 140 V236 M240 162 H284"/><path pathLength="1" d="M226 238 H300 M244 238 V272 M280 238 V272"/><path pathLength="1" d="M92 272 V160 M80 160 H104 M80 160 V150 M104 160 V150"/></g>
+          <path pathLength="1" class="peak" d="M232 150 C270 128 312 78 345 56 C358 48 370 48 382 58 C412 86 444 124 478 146"/>
+          <path pathLength="1" class="road" d="M196 190 C270 168 330 206 400 186 C440 175 455 196 462 190"/>
+          <path pathLength="1" class="heart" d="M332 176 C326 168 316 170 316 178 C316 186 332 194 332 194 C332 194 348 186 348 178 C348 170 338 168 332 176 Z"/>
+          <g transform="translate(480 40)"><path pathLength="1" d="M-35 150 V134 M-20 150 V134 M-5 150 V134 M-40 139 H0"/><path pathLength="1" d="M5 72 L35 48 H175 L200 72 Z"/><path pathLength="1" d="M50 48 L45 72 M80 48 L78 72 M110 48 L110 72 M140 48 L142 72"/><path pathLength="1" d="M15 72 V150 M190 72 V150"/><path pathLength="1" d="M30 150 V112 Q42 96 54 112 V150 M66 150 V112 Q78 96 90 112 V150 M102 150 V112 Q114 96 126 112 V150 M138 150 V112 Q150 96 162 112 V150"/><path pathLength="1" d="M228 150 V108 M228 120 C208 117 203 97 215 87 C213 72 233 64 243 74 C258 72 265 90 255 100 C261 112 243 120 228 114"/></g>
+        </svg>
+        <figcaption class="day-map-labels">
+          <span><b data-i18n="rem.cer">Ceremonia</b>Iglesia de La Dolorosa</span>
+          <span><b data-i18n="rem.rec">Recepción</b>Rancho San Fernando</span>
+        </figcaption>
+      </figure>
       <div class="cards event">
         <article class="frame">
           <h3 data-i18n="event.dateLabel">Fecha</h3>
@@ -134,14 +239,36 @@
         </article>
       </div>
       <div class="actions">
-        <a class="btn ghost" href="#rsvp" data-i18n="event.rsvp">Confirmar asistencia</a>
+        <a class="btn" id="event-rsvp" href="#rsvp" data-i18n="event.rsvp">Confirmar asistencia</a>
+      </div>
+
+      <!-- Guardar la fecha: archivo de calendario con alarma una semana antes y un día antes -->
+      <div class="save-date">
+        <p class="save-date-note" data-i18n="cal.note">Guarda la fecha en tu celular y te recordará la boda una semana antes.</p>
+        <div class="actions">
+          <button type="button" class="btn ghost small" id="cal-ics" data-i18n="cal.apple">iPhone / Outlook</button>
+          <a class="btn ghost small" id="cal-google" href="#" target="_blank" rel="noopener" data-i18n="cal.google">Google Calendar</a>
+        </div>
       </div>
     </section>
 
     <section class="section" id="rsvp">
-      <h2 data-i18n="rsvp.title">Confirma tu asistencia</h2>
+      <h2 class="title-g"><span class="tg-script" data-i18n="rsvp.tA"></span><span class="tg-caps" data-i18n="rsvp.tB"></span></h2>
       <div class="rule" aria-hidden="true"></div>
-      <p data-i18n="rsvp.intro">Cuéntanos si nos acompañas llenando este formulario.</p>
+      <p id="rsvp-intro" data-i18n="rsvp.intro">Cuéntanos si nos acompañas llenando este formulario.</p>
+      <p class="rsvp-deadline" id="rsvp-deadline" data-i18n="rsvp.deadline">Por favor, confírmanos antes del 1 de enero de 2027.</p>
+      <p class="rsvp-closed" id="rsvp-closed" hidden data-i18n="rsvp.closed">Las confirmaciones cerraron el 1 de enero de 2027. Si necesitas avisarnos algo, escríbenos directamente.</p>
+      <!-- Guía paso a paso para quien no está acostumbrado a llenar formularios -->
+      <div class="howto" id="rsvp-howto">
+        <h3 class="howto-title" data-i18n="how.title">¿Cómo confirmo? Son 4 pasos</h3>
+        <ol class="howto-steps">
+          <li data-i18n="how.s1">Toque «Sí, allí estaré» o «No puedo, lo siento». Es lo único obligatorio.</li>
+          <li data-i18n="how.s2">Escriba los nombres de quienes vienen. Por ejemplo: «Rosa y Carlos Pérez».</li>
+          <li data-i18n="how.s3">Si alguien tiene alergia o no come algo, escríbalo. Si no, déjelo en blanco.</li>
+          <li data-i18n="how.s4">Baje hasta el final y toque el botón «Enviar». Verá un mensaje de gracias: ¡listo!</li>
+        </ol>
+        <p class="howto-tip" data-i18n="how.tip">No necesita iniciar sesión en Google ni crear una cuenta. Si se equivoca, puede enviarlo otra vez. Si se le complica, pídale ayuda a un familiar.</p>
+      </div>
       <div class="rsvp-frame">
         <iframe id="rsvp-form-frame" title="RSVP" loading="lazy" hidden>Cargando / Loading…</iframe>
       </div>
@@ -150,34 +277,37 @@
     </section>
 
     <section class="section alt" id="hoteles">
-      <h2 data-i18n="hotels.title">Hoteles</h2>
+      <h2 class="title-g"><span class="tg-script" data-i18n="hotels.tA"></span><span class="tg-caps" data-i18n="hotels.tB"></span></h2>
       <div class="rule" aria-hidden="true"></div>
       <p class="small" data-i18n="hotels.note">Los precios son referenciales y pueden variar según la fecha.</p>
       <div class="stack" id="hotels"></div>
     </section>
 
     <section class="section" id="turismo">
-      <h2 data-i18n="tour.title">Lugares turísticos</h2>
+      <h2 class="title-g"><span class="tg-script" data-i18n="tour.tA"></span><span class="tg-caps" data-i18n="tour.tB"></span></h2>
       <div class="rule" aria-hidden="true"></div>
       <p data-i18n="tour.intro">Imbabura es la provincia de los lagos y los volcanes. Estos lugares quedan cerca de la boda.</p>
-      <div class="cards pics" id="places"></div>
+      <div class="tours" id="places"></div>
     </section>
 
     <section class="section alt" id="faq">
-      <h2 data-i18n="faq.title">Preguntas frecuentes</h2>
+      <h2 class="title-g"><span class="tg-script" data-i18n="faq.tA"></span><span class="tg-caps" data-i18n="faq.tB"></span></h2>
       <div class="rule" aria-hidden="true"></div>
-      <div class="cards faq" id="faq-grid"></div>
+      <div class="faq-list" id="faq-grid"></div>
     </section>
 
     <section class="section" id="restaurantes">
-      <h2 data-i18n="food.title">Restaurantes</h2>
+      <h2 class="title-g"><span class="tg-script" data-i18n="food.tA"></span><span class="tg-caps" data-i18n="food.tB"></span></h2>
       <div class="rule" aria-hidden="true"></div>
       <p data-i18n="food.intro">Sugerencias para probar comida ecuatoriana en Imbabura.</p>
-      <div class="cards pics" id="restaurants"></div>
+      <h3 class="food-sub" data-i18n="food.platesTitle">Platos que tienen que probar</h3>
+      <ul class="plates" id="plates"></ul>
+      <h3 class="food-sub" data-i18n="food.where">Dónde comer</h3>
+      <div class="dishes" id="restaurants"></div>
     </section>
 
-    <section class="section alt" id="regalos">
-      <h2 data-i18n="gifts.title">Mesa de regalos</h2>
+    <section class="section dark" id="regalos">
+      <h2 class="title-g"><span class="tg-script" data-i18n="gifts.tA"></span><span class="tg-caps" data-i18n="gifts.tB"></span></h2>
       <div class="rule" aria-hidden="true"></div>
       <p class="thanks" data-i18n="gifts.thanks">Agradecemos su gentileza</p>
       <div class="cards two gifts">
@@ -185,20 +315,38 @@
           <h3 data-i18n="gifts.ec">Ecuador</h3>
           <p><b>Banco Pichincha</b></p>
           <p data-i18n="gifts.acct">Cuenta de Ahorro Transaccional</p>
-          <p><span data-i18n="gifts.num">Número</span>: <b>2215249920</b></p>
+          <p><span data-i18n="gifts.num">Número</span>: <b id="acct-num">2215249920</b></p>
           <button type="button" class="btn small" id="copy" data-i18n="gifts.copy">Copiar número</button>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
         </article>
         <article class="frame">
           <h3 data-i18n="gifts.us">EEUU / Internacional</h3>
-          <p data-i18n="gifts.scan">Scan this code in your bank's app to pay GLORIA at xxx-xxx-5121.</p>
-          <img src="qr-gloria.jpg" alt="QR Code" class="qr-code">
+          <p data-i18n="gifts.scan">Escanea este código en la app de tu banco para pagar a GLORIA al xxx-xxx-5121.</p>
+          <img src="qr-gloria.jpg" alt="Código QR para enviar el regalo desde Estados Unidos" data-i18n-alt="gifts.qrAlt" class="qr-code" width="175" height="174">
         </article>
       </div>
     </section>
   </main>
 
   <footer class="footer">
+    <svg class="love-line sdraw" id="love-line" data-windows="0-.82,.5-.88" viewBox="0 0 1200 220" aria-hidden="true" focusable="false">
+      <!-- Una sola línea: el volcán Imbabura, que baja y se convierte en un corazón -->
+      <path class="ll-heart-fill" d="M850 186 C800 156 764 128 764 98 C764 74 782 58 804 58 C824 58 840 70 850 88 C860 70 876 58 896 58 C918 58 936 74 936 98 C936 128 900 156 850 186Z"/>
+      <path class="ll-path" pathLength="1" d="M0 204 C140 200 280 186 390 156 C460 136 510 98 550 70 C566 58 578 50 592 52 C604 46 618 50 630 60 C668 92 712 140 760 166 C790 180 820 186 850 186  C800 156 764 128 764 98 C764 74 782 58 804 58 C824 58 840 70 850 88 C860 70 876 58 896 58 C918 58 936 74 936 98 C936 128 900 156 850 186 C900 196 1040 206 1200 206"/>
+      <path class="ll-lake" pathLength="1" d="M360 214 H520 M560 214 H660"/>
+    </svg>
     <p data-i18n="footer.text">Con cariño, Leyla y Pablo</p>
+    <details class="credits">
+      <summary data-i18n="credits">Créditos de fotos</summary>
+      <ul>
+        <li>Iglesia de La Dolorosa: <a href="https://commons.wikimedia.org/wiki/File:Iglesia_de_la_Dolorosa,_Cotacachi_01.jpg" target="_blank" rel="noopener">Bernard Gagnon, CC BY-SA 3.0</a></li>
+        <li>Cotacachi: <a href="https://commons.wikimedia.org/wiki/File:Calle_Bolivar_en_Cotacachi.jpg" target="_blank" rel="noopener">Jorge Flores Macías, CC BY-SA 4.0</a></li>
+        <li>Fritada: <a href="https://commons.wikimedia.org/wiki/File:Fritada_ecuatoriana.jpg" target="_blank" rel="noopener">Chiqap82, CC0</a></li>
+        <li>Hornado: <a href="https://commons.wikimedia.org/wiki/File:Ama_la_Vida_-_Flickr_-_Imbabura_Hornado_(23)_(14294973591).jpg" target="_blank" rel="noopener">amalavida.tv, CC BY-SA 2.0</a></li>
+        <li>Empanadas de viento: <a href="https://commons.wikimedia.org/wiki/File:Empanadas_de_viento_.jpg" target="_blank" rel="noopener">BryanGuev13, CC BY-SA 4.0</a></li>
+        <li>Helado de paila: <a href="https://commons.wikimedia.org/wiki/File:HELADOS_DE_PAILA_(40475435140).jpg" target="_blank" rel="noopener">Archivo Medios Públicos EP, CC BY-SA 2.0</a></li>
+      </ul>
+    </details>
   </footer>
 
   <!-- ===== MÚSICA DE FONDO =====
@@ -208,13 +356,83 @@
        La música inicia en pausa: solo suena cuando el invitado toca el botón. -->
   <div class="music" id="music-player">
     <button type="button" class="music-btn" id="music-toggle" aria-pressed="false" aria-label="Reproducir música">
-      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      <svg class="i-note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+      <span class="i-bars" aria-hidden="true"><i></i><i></i><i></i></span>
     </button>
     <p class="music-text"><span id="music-label">Música:</span> <span id="music-title">Johann Pachelbel - Canon in D, Jacob's Piano</span></p>
     <audio id="bg-music" src="audio/cancion.mp3" preload="none" loop></audio>
   </div>
 
-  <script src="script.js"></script>
+  <!-- ===== AVISO DE LA ÚLTIMA SEMANA =====
+       Aparece solo entre el 2 y el 9 de enero de 2027 (antes de las 3 PM), una vez por visita. -->
+  <dialog class="reminder" id="reminder" aria-labelledby="reminder-title">
+    <div class="reminder-card">
+      <!-- Iglesia de La Dolorosa: primero se dibuja en trazos y luego aparece la foto real -->
+      <figure class="rem-art">
+        <div class="lang rem-lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true" aria-label="Español"><svg class="flag" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect width="20" height="10" fill="#FFD100"/><rect y="10" width="20" height="5" fill="#0072CE"/><rect y="15" width="20" height="5" fill="#EF3340"/><ellipse cx="10" cy="10.5" rx="2.4" ry="3" fill="#7BA05B" stroke="#8B5A2B" stroke-width=".8"/></svg><span>ES</span></button>
+      <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><svg class="flag" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect width="20" height="20" fill="#fff"/><g fill="#B22234"><rect width="20" height="1.54"/><rect y="3.08" width="20" height="1.54"/><rect y="6.16" width="20" height="1.54"/><rect y="9.24" width="20" height="1.54"/><rect y="12.32" width="20" height="1.54"/><rect y="15.4" width="20" height="1.54"/><rect y="18.48" width="20" height="1.54"/></g><rect width="9" height="10.78" fill="#3C3B6E"/><g fill="#fff"><circle cx="2.2" cy="2.4" r=".6"/><circle cx="4.5" cy="2.4" r=".6"/><circle cx="6.8" cy="2.4" r=".6"/><circle cx="3.3" cy="5.2" r=".6"/><circle cx="5.6" cy="5.2" r=".6"/><circle cx="2.2" cy="8" r=".6"/><circle cx="4.5" cy="8" r=".6"/><circle cx="6.8" cy="8" r=".6"/></g></svg><span>EN</span></button>
+    </div>
+        <svg class="rem-sketch" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+          <path pathLength="1" d="M20 272 H380"/>
+          <path pathLength="1" d="M122 272 V82 H190 V272"/>
+          <path pathLength="1" d="M116 82 L156 62 L196 82"/>
+          <path pathLength="1" d="M156 62 V26 M145 37 H167"/>
+          <path pathLength="1" d="M132 92 H180 V128 H132 Z M148 92 V128 M164 92 V128 M132 110 H180"/>
+          <path pathLength="1" d="M136 150 H176 V184 H136 Z M156 150 V184 M136 167 H176"/>
+          <path pathLength="1" d="M190 128 L262 100 L334 150"/>
+          <path pathLength="1" d="M196 136 L262 110 L326 156"/>
+          <path pathLength="1" d="M334 150 V272 M334 206 H372 V272"/>
+          <path pathLength="1" d="M262 140 V236 M240 162 H284"/>
+          <path pathLength="1" d="M226 238 H300 M244 238 V272 M280 238 V272"/>
+          <path pathLength="1" d="M92 272 V160 M80 160 H104 M80 160 V150 M104 160 V150"/>
+          <path class="hill" pathLength="1" d="M0 230 C40 214 70 196 100 190 M372 196 C384 192 392 190 400 190"/>
+        </svg>
+        <img class="rem-photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Iglesia_de_la_Dolorosa%2C_Cotacachi_01.jpg/960px-Iglesia_de_la_Dolorosa%2C_Cotacachi_01.jpg" alt="Iglesia de La Dolorosa, Cotacachi" data-i18n-alt="rem.photoAlt" decoding="async" onerror="this.closest('figure').classList.add('no-photo'); this.remove()">
+      </figure>
+
+      <div class="rem-body">
+        <p class="reminder-kicker">Leyla &amp; Pablo</p>
+        <h2 class="reminder-title ink-line" id="reminder-title"></h2>
+        <!-- Los párrafos los escribe script.js palabra por palabra, como tinta que aparece -->
+        <div class="rem-text" id="rem-text"></div>
+
+        <dl class="rem-facts">
+          <div><dt data-i18n="rem.cer">Ceremonia</dt><dd><b data-i18n="rem.cerTime">3:00 p. m.</b> · Iglesia de La Dolorosa, Cotacachi</dd></div>
+          <div><dt data-i18n="rem.rec">Recepción</dt><dd><b data-i18n="rem.recTime">Después de la misa</b> · Rancho San Fernando, Atuntaqui</dd></div>
+        </dl>
+
+        <section class="rem-gifts" aria-labelledby="rem-gifts-title">
+          <h3 class="rem-gifts-title" id="rem-gifts-title" data-i18n="gifts.title">Mesa de regalos</h3>
+          <p class="rem-gifts-thanks" data-i18n="gifts.thanks">Agradecemos su gentileza</p>
+          <div class="rem-gifts-grid">
+            <div class="rem-gift">
+              <h4 data-i18n="gifts.ec">Ecuador</h4>
+              <p><b>Banco Pichincha</b></p>
+              <p data-i18n="gifts.acct">Cuenta de Ahorro Transaccional</p>
+              <p><span data-i18n="gifts.num">Número</span>: <b id="rem-acct-num">2215249920</b></p>
+              <button type="button" class="btn small" id="rem-copy" data-i18n="gifts.copy">Copiar número</button>
+              <p class="copy-status" id="rem-copy-status" role="status" aria-live="polite"></p>
+            </div>
+            <div class="rem-gift">
+              <h4 data-i18n="gifts.us">EEUU / Internacional</h4>
+              <p data-i18n="gifts.scan">Escanea este código en la app de tu banco para pagar a GLORIA al xxx-xxx-5121.</p>
+              <img src="qr-gloria.jpg" alt="Código QR para enviar el regalo desde Estados Unidos" data-i18n-alt="gifts.qrAlt" class="rem-qr" width="175" height="174" loading="lazy">
+            </div>
+          </div>
+        </section>
+
+        <p class="rem-sign ink-line" id="rem-sign"></p>
+
+        <div class="actions rem-actions">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Iglesia+de+La+Dolorosa+Cotacachi+Imbabura+Ecuador" target="_blank" rel="noopener" data-i18n="rem.map">Cómo llegar a la iglesia</a>
+          <a class="btn ghost" href="#detalles" id="reminder-go" data-i18n="rem.go">Ver detalles</a>
+        </div>
+        <button type="button" class="rem-close" id="reminder-close" data-i18n="rem.close">Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js?v=20261220b"></script>
 </body>
 </html>
